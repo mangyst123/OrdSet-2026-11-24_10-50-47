@@ -1,15 +1,13 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
 using System.Xml.Linq;
-using UnityEngine;
-
-public class MatrixPaeser : MonoBehaviour  {
+public class MatrixPaeser {
     private List<string> _allNamesElementsOrderSet;
-    private short[][] arrayOrderSet;
+    private float[][] arrayOrderSet;
 
     private void GetDictByMatrix(int rows, string[] headers) {
         this._allNamesElementsOrderSet = new List<string>();
-        for (short i = 0; i < rows; i++)
+        for (int i = 0; i < rows; i++)
             this._allNamesElementsOrderSet.Add(headers[i]);
     }
 
@@ -24,18 +22,18 @@ public class MatrixPaeser : MonoBehaviour  {
 
     private void SetMatrixInData(int rows, int cols, List<XElement> rowElements) {
         /// Из полученного файла считываем матрицу 
-        arrayOrderSet = new short[rows][];
+        arrayOrderSet = new float[rows][];
         for (int i = 0; i < cols; i++)
-            arrayOrderSet[i] = new short[cols];
+            arrayOrderSet[i] = new float[cols];
 
         for (int i = 0; i < rows; i++) {
             List<XElement> cellElements = rowElements[i].Elements("coln").ToList();
             for (int j = i; j < cols; j++) {
                 if (i == j)  arrayOrderSet[i][j] = 1;
                 else {
-                    short valuePair = short.Parse(cellElements[j].Value);
+                    float valuePair = float.Parse(cellElements[j].Value);
                     arrayOrderSet[i][j] = valuePair;
-                    arrayOrderSet[j][i] = (short)-valuePair;
+                    arrayOrderSet[j][i] = (float)-valuePair;
                 }
             }
         }
@@ -61,6 +59,6 @@ public class MatrixPaeser : MonoBehaviour  {
         GetDictByMatrix(rows, headers);
 
         // Возвращаем распаршеный файл
-        return new(this.arrayOrderSet, this._allNamesElementsOrderSet);
+        return new(this._allNamesElementsOrderSet, this.arrayOrderSet);
     }
 }

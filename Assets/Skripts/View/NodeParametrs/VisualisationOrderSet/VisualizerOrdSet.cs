@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
+using Unity.VisualScripting.Antlr3.Runtime;
 using UnityEngine;
 
 public class VisualizerOrdSet : MonoBehaviour {
@@ -14,8 +15,9 @@ public class VisualizerOrdSet : MonoBehaviour {
     [SerializeField] private Vector3 _firstPointCoordinat = new(0, 0, 0);
     [SerializeField] private bool _parseFileOrGenerate = true;
     [SerializeField] private ushort _orderGenerateLattec = 5;
+    [SerializeField] private Parser _parser;
 
-    private OrderSetInMatrix _ordSet = new();
+    private OrderSetInMatrix _ordSet;
     // Все связи которые есть, надо для обновления линий
     private List<KeyValuePair<GameObject, GameObject>> _connections = new ();
     private List<GameObject> _listAllNodesInFild = new ();
@@ -25,10 +27,7 @@ public class VisualizerOrdSet : MonoBehaviour {
 
     private void Start()
     {
-        if (_parseFileOrGenerate)
-            ParseFile();
-        else
-            CreateOrderSet();
+        GetOrdSet();
 
         OutInsormationByOrderMatrix();
 
@@ -51,26 +50,15 @@ public class VisualizerOrdSet : MonoBehaviour {
         }
     }
 
-    private void CreateOrderSet() {
-        short[][] matrix;
-        List<string> nameList;
-        (matrix, nameList) = GenerateLattise.GetRandomLattice(_orderGenerateLattec);
-        _ordSet.SetMatrix(matrix);
-        _ordSet.SetNamesElements(nameList);
-    }
-
     private void OutInsormationByOrderMatrix() =>
         /// Выводит характеристики множества по матрице
-        Debug.Log(CheckSetByOrder.PropertiesMatrix(_ordSet.GetMatrix()).MessageFormation());
+        Debug.Log(CheckSetByOrder.PropertiesMatrix(_ordSet.RelationMatrix).MessageFormation());
     
 
-    private void ParseFile() {
+    private void GetOrdSet() {
         /// Парсим данные из входного файла
         if (!File.Exists(_filePath)) return;
-
-        Parser parser = new();
-        OrderSetInMatrix _ordSet = parser.GetMatrixOrderSetByFile(_filePath);
-
+        _ordSet = _parser.GetMatrixOrderSetByFile();
     }
     private void SetStartepParametrsInLayers() {
         _layerVusualayzer = gameObject.GetComponent<InstallNodeInLayer>();
@@ -89,18 +77,18 @@ public class VisualizerOrdSet : MonoBehaviour {
 
     private bool IsFirstSmalletSecond((int, int) indexPair) =>
         // Если 1 то тогда значит левая точка больше правой
-        _ordSet.GetMatrix()[indexPair.Item1][indexPair.Item2] == 1 ? true : false;
+        _ordSet.RelationMatrix[indexPair.Item1][indexPair.Item2] == 1 ? true : false;
 
 
     private (GameObject, GameObject) DrawPairNodes((int,int) indexPairInListNames) =>
         /// Отрисовывает на поле 2 узла
         GetComponent<DrawPairNode>().DrawPairNodes(
-                            _ordSet.GetNamesElements()[indexPairInListNames.Item1],
-                            _ordSet.GetNamesElements()[indexPairInListNames.Item2],
+                            _ordSet.ElementNames[indexPairInListNames.Item1],
+                            _ordSet.ElementNames[indexPairInListNames.Item2],
                         (_firstPointCoordinat, _firstPointCoordinat));
     
     private LineRenderer DrawPairConnection(
-        (GameObject, GameObject) pairNodeInGame, short value) =>
+        (GameObject, GameObject) pairNodeInGame, float value) =>
         /// Отписовывает на поле связь между 2-я узлами
         /// возвращает сслыку на их связь
         GetComponent<DrawConnection>().DrawLineInTwoNodes(
@@ -118,7 +106,7 @@ public class VisualizerOrdSet : MonoBehaviour {
     private void FindAllNodesInFild() {
         // Находим все узлы которые мы создали в уникальном варианте
         _listAllNodesInFild = new();
-        foreach (string name in _ordSet.GetNamesElements())
+        foreach (string name in _ordSet.ElementNames)
             _listAllNodesInFild.Add(GameObject.Find(name));
     }
     private void SetLayerInFild() =>
@@ -129,18 +117,18 @@ public class VisualizerOrdSet : MonoBehaviour {
     private IEnumerator SpawnPointsRoutine() {
         /// Основный алгоритм визуализации множества
         /// Он Последовательно запускает процесс создания для каждой точки 
-        int countNodes = _ordSet.GetMatrix().Length;
+        int countNodes = _ordSet.RelationMatrix.Count;
         GetComponent<DrawPairNode>().enabled = false;
         GetComponent<DrawConnection>().enabled = false;
 
         for (int row = 0; row < countNodes; row++) {
             for (int coln = row + 1; coln < countNodes; coln++) {
 
-                if (_ordSet.GetMatrix()[row][coln] != 0) {
+                if (_ordSet.RelationMatrix[row][coln] != 0) {
                     (GameObject, GameObject) pairNodeInGame = DrawPairNodes((row,coln));
                     isFirstSmalletSecond = IsFirstSmalletSecond((row, coln));
                     SetParentsAndChildran(pairNodeInGame);
-                    _lineRenderers.Add(DrawPairConnection(pairNodeInGame, _ordSet.GetMatrix()[row][coln]));
+                    _lineRenderers.Add(DrawPairConnection(pairNodeInGame, _ordSet.RelationMatrix[row][coln]));
 
                     SetConectionInList(pairNodeInGame);
 

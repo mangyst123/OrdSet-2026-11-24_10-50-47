@@ -4,13 +4,12 @@ using System.Linq;
 using System.Xml.Linq;
 using UnityEngine;
 
-public class PairsParser : MonoBehaviour {
-    // Путь к нужному файлу
+public class PairsParser{
     private int _countOrderSet { get; set; }
 
     private List<OrderPair> pairs;
     private List<string> _allNamesElementsOrderSet;
-    private short[][] _arrayOrderSet;
+    private float[][] _arrayOrderSet;
 
     private bool isAddElementInDictionary(string newElementName) {
         /// Функциия принимает название узла (элемента множества) 
@@ -32,7 +31,7 @@ public class PairsParser : MonoBehaviour {
         /// Затем считываются их значения и Trim() удаляет пробелы в начале и в конце
         string countValue = xDoc.Root?.Element("CountOrderSet")?.Value?.Trim();
         /// Проверка, можно ли данные спарсить, если да то вернет число, нет то вернет нуль
-        this._countOrderSet = int.TryParse(countValue, out int result) ? result : 0;
+        _countOrderSet = int.TryParse(countValue, out int result) ? result : 0;
 
         if (_countOrderSet == 0)
             Debug.Log("Error[PairsParser.cs]:\n" +
@@ -42,7 +41,7 @@ public class PairsParser : MonoBehaviour {
         /// Создаем экземпляры класса OrderPir и задаем сразу ему значения
         /// Все объекты помешаем в список
         try {
-            this.pairs = xDoc.Descendants("Pair")
+            pairs = xDoc.Descendants("Pair")
                 .Select(p => new OrderPair {
                     // Select - преобразует объекты в XML в другой обьект уже в C#
                     // Trim() убирает лишние пробелы вокруг букв " A ", " B " внутри XML
@@ -59,43 +58,43 @@ public class PairsParser : MonoBehaviour {
 
     private void GetListNameOrderSet() {
         /// Создадим вспомогательный список имен элементов упорядоченного множества
-        this._allNamesElementsOrderSet = new();
-        short indexLastElement = 0;
+        _allNamesElementsOrderSet = new();
+        float indexLastElement = 0;
 
-        for (int iterListPairs = 0; iterListPairs < this.pairs.Count; iterListPairs++) {
+        for (int iterListPairs = 0; iterListPairs < pairs.Count; iterListPairs++) {
             // Если Элемент не содержится в данном списке, то добавим его и присвоим индекс
             if (isAddElementInDictionary(
-                this.pairs[iterListPairs].Inf))
+                pairs[iterListPairs].Inf))
                 indexLastElement++;
 
             if (isAddElementInDictionary(
-                this.pairs[iterListPairs].Sup))
+                pairs[iterListPairs].Sup))
                 indexLastElement++;
         }
 
     }
 
-    private void InstallRangePairNode(int iInf, int iSup, short value) {
+    private void InstallRangePairNode(int iInf, int iSup, float value) {
         /// Устанавливаем свзяь в матрицу и ее виличину
-        if (this._arrayOrderSet[iInf][iSup] != 0 && this._arrayOrderSet[iInf][iSup] < 0) 
+        if (_arrayOrderSet[iInf][iSup] != 0 && _arrayOrderSet[iInf][iSup] < 0) 
             Debug.Log("ERROR: [Былы заданы как минемум 2 противоречивые пары (a < b) и (b < a)]");
             Application.Quit();
 
-        this._arrayOrderSet[iInf][iSup] = value;
-        this._arrayOrderSet[iSup][iInf] = (short)-value;
+        _arrayOrderSet[iInf][iSup] = value;
+        _arrayOrderSet[iSup][iInf] = (float)-value;
 
     }
     private void InstallRangePairNode(int id) {
 
-        this._arrayOrderSet[id][id] = 1;
+        _arrayOrderSet[id][id] = 1;
 
     }
 
     private void ConvertingPairsToMatrix() {
         /// Задаем массив элементов из нулей
-        this._arrayOrderSet = new short[_countOrderSet][];
+        _arrayOrderSet = new float[_countOrderSet][];
         for (int i = 0; i < _countOrderSet; i++) 
-            this._arrayOrderSet[i] = new short[_countOrderSet];
+            _arrayOrderSet[i] = new float[_countOrderSet];
         
         // За множества упорядоченных пар строим матрицу
         foreach (OrderPair pair in pairs) {
@@ -122,7 +121,7 @@ public class PairsParser : MonoBehaviour {
         //Создаем матрицу отношений
         ConvertingPairsToMatrix();
 
-        return new (this._arrayOrderSet, this._allNamesElementsOrderSet);
+        return new (_allNamesElementsOrderSet, _arrayOrderSet);
 
     }
 

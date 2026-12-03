@@ -2,23 +2,33 @@
 using System.Xml.Linq;
 using UnityEngine;
 
-public class Parser : MonoBehaviour {
+public class Parser : MonoBehaviour{
+
+    [SerializeField] private bool _isParsFile;
+    [SerializeField] private int _countRandomOrder;
+    [SerializeField] private string _filePath;
 
     private XDocument _xDoc { get; set; }
 
-    private void ReadFile(string filePath) {
+    private void ReadFile() {
         // При объявлении эземпляра класса, считывает данные из файла
         try {
-            _xDoc = XDocument.Load(filePath);
+            _xDoc = XDocument.Load(_filePath);
         }
         catch {
-            Debug.Log($"Файл [{filePath}] не получилось обработать, увы..");
+            Debug.Log($"Файл [{_filePath}] не получилось обработать, увы..");
         }
     }
 
-    public OrderSetInMatrix GetMatrixOrderSetByFile(string filePath) {
+    public OrderSetInMatrix GetMatrixOrderSetByFile(string filePath = "") {
 
-        ReadFile(filePath);
+        if (filePath != "") 
+            _filePath = filePath;
+
+        if (!_isParsFile)
+            return new (GenerateLattise.GetRandomLattice(_countRandomOrder));
+
+        ReadFile();
 
         string rootName = _xDoc.Root.Name.LocalName;
         MatrixPaeser _matrixParser = new();

@@ -7,13 +7,12 @@ public static class LatticeCheck {
     /// даже те у кого нет прямой связи.
     /// Проходимся по всем элементам над главной диагональю и проверяем условие
     /// что есть супремум или инфинум у этой пары
-    private static bool HasSupremum(short[][] matrix, int n, int a, int b) {
+    private static bool HasSupremum(IReadOnlyList<List<float>> matrix, int n, int a, int b) {
         // Находим все общие верхние грани (пересечение строк a и b)
         var upperBounds = new List<int>();
-        for (int k = 0; k < n; k++) {
+        for (int k = 0; k < n; k++) 
             if (matrix[a][k] == 1 && matrix[b][k] == 1)
                 upperBounds.Add(k);
-        }
 
         if (upperBounds.Count == 0) return false;
 
@@ -32,7 +31,7 @@ public static class LatticeCheck {
         return false;
     }
 
-    private static bool HasInfimum(short[][] matrix, int n, int a, int b) {
+    private static bool HasInfimum(IReadOnlyList<List<float>> matrix, int n, int a, int b) {
         // Находим все общие нижние грани (пересечение столбцов a и b)
         var lowerBounds = new List<int>();
         for (int k = 0; k < n; k++) {
@@ -57,9 +56,9 @@ public static class LatticeCheck {
         return false;
     }
 
-    public static bool IsLattice(short[][] orderMatrix) {
+    public static bool IsLattice(IReadOnlyList<List<float>> orderMatrix) {
 
-        int n = orderMatrix.Length;
+        int n = orderMatrix.Count;
         for (int i = 0; i < n; i++)
             for (int j = i + 1; j < n; j++)
                 if (!HasSupremum(orderMatrix, n, i, j) || !HasInfimum(orderMatrix, n, i, j))

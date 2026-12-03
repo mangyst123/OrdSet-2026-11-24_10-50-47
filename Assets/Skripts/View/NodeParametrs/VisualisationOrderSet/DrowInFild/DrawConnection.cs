@@ -36,7 +36,7 @@ public class DrawConnection : MonoBehaviour
 
     public LineRenderer DrawLineInTwoNodes(
         (string, string) namesTwoNode, (Transform, Transform) transformTwoNode, 
-        bool isFirstSmalletSecond, short value) {
+        bool isFirstSmalletSecond, float value) {
 
         string nameLine;
         if (isFirstSmalletSecond)

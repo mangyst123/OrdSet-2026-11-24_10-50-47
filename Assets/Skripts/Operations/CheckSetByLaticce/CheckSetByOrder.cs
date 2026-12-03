@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+
 public static class CheckSetByOrder{
     /// <summary>
     /// Класс для проверки множества на 4 свойства
@@ -11,11 +13,11 @@ public static class CheckSetByOrder{
     /// <param name="orderMatrix"></param>
     /// <returns></returns>
 
-    public static MatrixPropertiesData PropertiesMatrix(short[][] matrix) {
+    public static MatrixPropertiesData PropertiesMatrix(IReadOnlyList<List<float>> matrix) {
 
         MatrixPropertiesData properties = new();
 
-        properties.IsTransitivMatrix = TransitiveCheck.IsTransitivMatrix(matrix);
+        properties.IsTransitivMatrix = TransitiveCheck.IsTransitiveMatrix(matrix);
         properties.IsAntiSemmetrikMatrix = AntisimmetrykCheck.IsAntiSemmetrikMatrix(matrix);
         properties.IsRefleksivMatrix = RefleksivnostCheck.IsRefleksivMatrix(matrix);
 
