@@ -25,25 +25,25 @@ public class StrategyCamera : MonoBehaviour {
     }
 
     void OnEnable() {
-        controls.Player.Enable();
+        controls.Camera.Enable();
     }
 
     void OnDisable() {
-        controls.Player.Disable();
+        controls.Camera.Disable();
     }
 
     void FixedUpdate() {
         // 1. Считываем все значения
-        moveInput = controls.Player.Move.ReadValue<Vector2>();
-        zoomInput = controls.Player.Zoom.ReadValue<float>();
-        dragDelta = controls.Player.DragDelta.ReadValue<Vector2>();
+        moveInput = controls.Camera.Move.ReadValue<Vector2>();
+        zoomInput = controls.Camera.Zoom.ReadValue<float>();
+        dragDelta = controls.Camera.DragDelta.ReadValue<Vector2>();
 
         // Проверяем, зажата ли правая кнопка мыши
-        isDragging = controls.Player.RightClick.IsPressed();
+        isDragging = controls.Camera.RightClick.IsPressed();
 
-        if (controls.Player.Move.IsPressed()) 
+        if (controls.Camera.Move.IsPressed()) 
             MoveCamera();
-        if (controls.Player.Zoom.IsPressed())
+        if (controls.Camera.Zoom.IsPressed())
             HandleZoom();
         if (isDragging) 
             HandleDrag();

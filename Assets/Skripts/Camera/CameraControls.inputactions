@@ -3,7 +3,7 @@
     "name": "CameraControls",
     "maps": [
         {
-            "name": "Player",
+            "name": "Camera",
             "id": "9d926974-ddbe-4cb7-b767-8756827cde61",
             "actions": [
                 {
