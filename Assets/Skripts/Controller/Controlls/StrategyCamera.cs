@@ -4,7 +4,7 @@ using UnityEngine.InputSystem;
 public class StrategyCamera : MonoBehaviour {
     [Header("Настройки движения (WASD)")]
     public float moveSpeed = 20f;
-    public Vector2 mapBounds = new Vector2(50f, 50f);
+    public Vector2 mapBounds = new(50f, 50f);
 
     [Header("Настройки перетаскивания (ПКМ)")]
     public float dragSpeed = 0.05f; // Скорость перетаскивания (обычно маленькая, т.к. дельта в пикселях)
@@ -14,14 +14,14 @@ public class StrategyCamera : MonoBehaviour {
     public float minZoom = 2f;
     public float maxZoom = 20f;
 
-    private CameraControls controls;
+    private GameControls controls;
     private Vector2 moveInput;
     private float zoomInput;
     private Vector2 dragDelta;
     private bool isDragging;
 
     void Awake() {
-        controls = new CameraControls();
+        controls = new ();
     }
 
     void OnEnable() {

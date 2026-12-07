@@ -1,6 +1,6 @@
 {
     "version": 1,
-    "name": "CameraControls",
+    "name": "GameControls",
     "maps": [
         {
             "name": "Camera",
