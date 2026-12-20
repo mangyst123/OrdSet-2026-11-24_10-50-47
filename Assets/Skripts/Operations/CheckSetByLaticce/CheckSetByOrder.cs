@@ -13,7 +13,7 @@ public static class CheckSetByOrder{
     /// <param name="orderMatrix"></param>
     /// <returns></returns>
 
-    public static MatrixPropertiesData PropertiesMatrix(IReadOnlyList<List<float>> matrix) {
+    public static MatrixPropertiesData PropertiesMatrix(IReadOnlyList<IReadOnlyList<float>> matrix) {
 
         MatrixPropertiesData properties = new();
 

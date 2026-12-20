@@ -3,8 +3,8 @@ using System.Collections.Generic;
 
 public static class TransitiveCheck {
     private static List<List<float>> CreateResultMatrix(
-        IReadOnlyList<List<float>> matrixA,
-        IReadOnlyList<List<float>> matrixB) {
+        IReadOnlyList<IReadOnlyList<float>> matrixA,
+        IReadOnlyList<IReadOnlyList<float>> matrixB) {
         int size = matrixA.Count;
 
         if (matrixB.Count != size) 
@@ -27,8 +27,8 @@ public static class TransitiveCheck {
     }
 
     private static List<List<float>> MultiplySquareMatrices(
-        IReadOnlyList<List<float>> matrixA,
-        IReadOnlyList<List<float>> matrixB) {
+        IReadOnlyList<IReadOnlyList<float>> matrixA,
+        IReadOnlyList<IReadOnlyList<float>> matrixB) {
         int size = matrixA.Count;
         List<List<float>> result = CreateResultMatrix(matrixA, matrixB);
 
@@ -46,8 +46,8 @@ public static class TransitiveCheck {
     }
 
     private static bool HaveSamePositivePositions(
-        IReadOnlyList<List<float>> squaredMatrix,
-        IReadOnlyList<List<float>> originMatrix) {
+        IReadOnlyList<IReadOnlyList<float>> squaredMatrix,
+        IReadOnlyList<IReadOnlyList<float>> originMatrix) {
         int size = squaredMatrix.Count;
 
         for (int i = 0; i < size; i++) 
@@ -58,7 +58,7 @@ public static class TransitiveCheck {
         return true;
     }
 
-    public static bool IsTransitiveMatrix(IReadOnlyList<List<float>> orderMatrix) {
+    public static bool IsTransitiveMatrix(IReadOnlyList<IReadOnlyList<float>> orderMatrix) {
         if (orderMatrix == null) 
             throw new ArgumentNullException(nameof(orderMatrix));
         
