@@ -635,7 +635,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.3, y: 0.3}
+  m_Size: {x: 0.2, y: 0.2}
   m_EdgeRadius: 0
 --- !u!50 &837260419
 Rigidbody2D:
@@ -992,6 +992,7 @@ GameObject:
   - component: {fileID: 1690337810}
   - component: {fileID: 1690337809}
   - component: {fileID: 1690337808}
+  - component: {fileID: 1690337811}
   m_Layer: 5
   m_Name: Canvas
   m_TagString: Untagged
@@ -1083,6 +1084,19 @@ Canvas:
   m_SortingLayerID: 0
   m_SortingOrder: 0
   m_TargetDisplay: 0
+--- !u!114 &1690337811
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1690337806}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6182cb656e5f08f48b1d185edbef46aa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SelectionBoxVisuals
+  _selectionBoxRect: {fileID: 1825705255}
 --- !u!1 &1825705254
 GameObject:
   m_ObjectHideFlags: 0
@@ -1133,7 +1147,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.2783019, g: 1, b: 0.3001796, a: 1}
+  m_Color: {r: 0, g: 0.7075472, b: 0.023072228, a: 0.39607844}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -1171,7 +1185,6 @@ GameObject:
   - component: {fileID: 2102900094}
   - component: {fileID: 2102900093}
   - component: {fileID: 2102900092}
-  - component: {fileID: 2102900091}
   m_Layer: 0
   m_Name: SelectManager
   m_TagString: Untagged
@@ -1211,22 +1224,8 @@ MonoBehaviour:
   _selectableLayer:
     serializedVersion: 2
     m_Bits: 64
-  _boxVisuals: {fileID: 0}
+  _boxVisuals: {fileID: 1690337811}
   _dragThreshold: 10
---- !u!114 &2102900091
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2102900088}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f3044d43cf701624dbebb589975fe044, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SelectionVisuals
-  _selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
-  _selectionOutline: {fileID: 0}
 --- !u!212 &2102900092
 SpriteRenderer:
   serializedVersion: 3
